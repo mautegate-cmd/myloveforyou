@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Amor em Todas as Línguas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeef2 0%, #ffb3c1 50%, #ff4d6d 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            color: #590d22;
+            padding: 20px;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #800f2f;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.6);
+            padding: 0 10px;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a4133c;
+            min-height: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        /* Área do Coração */
+        .heart-area {
+            position: relative;
+            width: 500px;
+            height: 450px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Silhueta do coração no fundo */
+        .bg-heart {
+            position: absolute;
+            width: 85%;
+            height: 85%;
+            opacity: 0.12;
+            fill: #ff4d6d;
+            pointer-events: none;
+            z-index: 0;
+            animation: pulseHeart 3s ease-in-out infinite alternate;
+        }
+
+        @media (max-width: 600px) {
+            .heart-area {
+                width: 320px;
+                height: 300px;
+            }
+            h1 { font-size: 1.6rem; }
+        }
+
+        /* Animação de surgimento das palavras */
+        .word {
+            position: absolute;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+            opacity: 0;
+            transform: scale(0);
+            z-index: 2;
+            animation: appearAndFloat 1s forwards ease-out;
+        }
+
+        .word:hover {
+            opacity: 1 !important;
+            transform: scale(1.3) !important;
+            color: #fff !important;
+            text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff758f;
+            z-index: 100;
+        }
+
+        /* Partículas mágicas de coração */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 1;
+            animation: floatUp var(--duration) ease-in forwards;
+        }
+
+        /* Botão de Música */
+        .music-control {
+            margin-top: 40px;
+            background: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #ff4d6d;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(229, 56, 59, 0.3);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2;
+        }
+
+        .music-control:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(229, 56, 59, 0.5);
+            background: #ff4d6d;
+            color: #fff;
+        }
+
+        .music-control.playing {
+            animation: pulseBtn 2s infinite;
+        }
+
+        /* Keyframes */
+        @keyframes appearAndFloat {
+            0% {
+                opacity: 0;
+                transform: scale(0) translateY(20px);
+            }
+            50% {
+                opacity: 0.85;
+                transform: scale(1.1) translateY(-2px);
+            }
+            100% {
+                opacity: 0.85;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes pulseHeart {
+            0% { transform: scale(0.98); opacity: 0.10; }
+            100% { transform: scale(1.02); opacity: 0.15; }
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(10px) translateX(0) scale(0);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-120px) translateX(var(--drift)) scale(var(--scale));
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulseBtn {
+            0% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 77, 109, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Porque um único idioma é pouco para traduzir o tamanho do meu amor por você...</h1>
+        <div class="subtitle" id="lang-display">Olhe atentamente para o coração se formando...</div>
+        
+        <div class="heart-area" id="heart">
+            <svg class="bg-heart" viewBox="0 0 32 29.6">
+                <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+                c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+            </svg>
+        </div>
+
+        <button class="music-control" id="musicBtn" onclick="toggleMusic()">
+            <span id="musicIcon">🎵</span> <span id="musicText">Ligar Música de Fundo</span>
+        </button>
+    </div>
+
+    <script>
+        const translations = [
+            { text: "Eu te amo", lang: "Português" },
+            { text: "I love you", lang: "Inglês" },
+            { text: "Te amo", lang: "Espanhol" },
+            { text: "Je t'aime", lang: "Francês" },
+            { text: "Ti amo", lang: "Italiano" },
+            { text: "Ich liebe dich", lang: "Alemão" },
+            { text: "愛してる", lang: "Japonês" },
+            { text: "사랑해", lang: "Coreano" },
+            { text: "我爱你", lang: "Chinês" },
+            { text: "Я тебя люблю", lang: "Russo" },
+            { text: "أحبك", lang: "Árabe" },
+            { text: "Seni seviyorum", lang: "Turco" },
+            { text: "Te ohyo", lang: "Esperanto" },
+            { text: "Mahal kita", lang: "Tagalog" },
+            { text: "Miluji tě", lang: "Tcheco" },
+            { text: "Jeg elsker deg", lang: "Norueguês" },
+            { text: "Ik hou van jou", lang: "Holandês" },
+            { text: "Σ' αγαπώ", lang: "Grego" },
+            { text: "Aloha wau ia 'oe", lang: "Havaiano" },
+            { text: "Volim te", lang: "Croata" },
+            { text: "Te dua", lang: "Albanês" }
+        ];
+
+        const colors = ["#800f2f", "#a4133c", "#c9184a", "#ff4d6d", "#ff758f", "#ff8fa3", "#590d22"];
+        const heartContainer = document.getElementById('heart');
+        const langDisplay = document.getElementById('lang-display');
+        
+        const totalWords = 65; 
+        let currentWordIndex = 0;
+        let heartPoints = [];
+        let animationInterval = null;
+        let particleInterval = null;
+
+        // Criação do objeto de áudio com a música enviada
+        const bgMusic = new Audio('musica.mp3');
+        bgMusic.loop = true; // Garante que a música recomece quando terminar
+        let isPlaying = false;
+
+        function generateAndShufflePoints() {
+            const points = [];
+            for (let i = 0; i < totalWords; i++) {
+                const t = (i / totalWords) * 2 * Math.PI;
+                const r = 0.4 + 0.6 * Math.random(); 
+                
+                const x = 16 * Math.pow(Math.sin(t), 3) * r;
+                const y = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * r;
+                points.push({ x, y });
+            }
+            for (let i = points.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [points[i], points[j]] = [points[j], points[i]];
+            }
+            return points;
+        }
+
+        function spawnWord() {
+            if (currentWordIndex >= totalWords) {
+                clearInterval(animationInterval);
+                langDisplay.innerText = "Passe o mouse ou toque nas palavras do coração!";
+                return;
+            }
+
+            const isMobile = window.innerWidth < 600;
+            const scaleX = isMobile ? 8 : 13;
+            const scaleY = isMobile ? 7 : 11;
+
+            const data = translations[currentWordIndex % translations.length];
+            const span = document.createElement('span');
+            span.className = 'word';
+            span.innerText = data.text;
+            
+            span.style.color = colors[Math.floor(Math.random() * colors.length)];
+            span.style.fontSize = `${0.9 + Math.random() * 0.7}rem`;
+            
+            const centerX = heartContainer.clientWidth / 2;
+            const centerY = heartContainer.clientHeight / 2 - (isMobile ? 10 : 20);
+            
+            const posX = centerX + heartPoints[currentWordIndex].x * scaleX - 45;
+            const posY = centerY - heartPoints[currentWordIndex].y * scaleY;
+
+            span.style.left = `${posX}px`;
+            span.style.top = `${posY}px`;
+
+            span.addEventListener('mouseenter', () => {
+                langDisplay.innerText = `Significa "Eu Te Amo" em ${data.lang}`;
+            });
+            span.addEventListener('mouseleave', () => {
+                langDisplay.innerText = currentWordIndex >= totalWords ? "Passe o mouse ou toque nas palavras do coração!" : "O coração está se formando...";
+            });
+            span.addEventListener('touchstart', () => {
+                langDisplay.innerText = `Significa "Eu Te Amo" em ${data.lang}`;
+            });
+
+            heartContainer.appendChild(span);
+            spawnParticle(posX + 40, posY + 10);
+            currentWordIndex++;
+        }
+
+        function spawnParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const heartTypes = ['❤️', '💖', '💗', '💓', '💕'];
+            particle.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            
+            particle.style.left = `${x || Math.random() * heartContainer.clientWidth}px`;
+            particle.style.top = `${y || (heartContainer.clientHeight - 20)}px`;
+            particle.style.setProperty('--drift', `${-40 + Math.random() * 80}px`);
+            particle.style.setProperty('--duration', `${1.5 + Math.random() * 2}s`);
+            particle.style.setProperty('--scale', `${0.6 + Math.random() * 0.8}`);
+            particle.style.fontSize = `${10 + Math.random() * 12}px`;
+
+            heartContainer.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 3500);
+        }
+
+        function startHeartBuild() {
+            const bgSvg = heartContainer.querySelector('.bg-heart');
+            heartContainer.innerHTML = '';
+            heartContainer.appendChild(bgSvg);
+
+            currentWordIndex = 0;
+            heartPoints = generateAndShufflePoints();
+            langDisplay.innerText = "Olhe atentamente para o coração se formando...";
+            
+            animationInterval = setInterval(spawnWord, 450);
+            
+            clearInterval(particleInterval);
+            particleInterval = setInterval(() => spawnParticle(null, null), 600);
+        }
+
+        // Função de controle para tocar a música de fundo enviada
+        function toggleMusic() {
+            const btn = document.getElementById('musicBtn');
+            const icon = document.getElementById('musicIcon');
+            const text = document.getElementById('musicText');
+
+            if (!isPlaying) {
+                isPlaying = true;
+                btn.classList.add('playing');
+                icon.innerText = "⏸️";
+                text.innerText = "Pausar Música";
+                bgMusic.play().catch(e => console.log("O navegador bloqueou o autoplay inicial. Clique novamente para tocar.", e));
+            } else {
+                isPlaying = false;
+                btn.classList.remove('playing');
+                icon.innerText = "🎵";
+                text.innerText = "Ligar Música de Fundo";
+                bgMusic.pause();
+            }
+        }
+
+        window.onload = startHeartBuild;
+
+        window.onresize = () => {
+            clearInterval(animationInterval);
+            clearInterval(particleInterval);
+            startHeartBuild();
+        };
+    </script>
+</body>
+</html>
